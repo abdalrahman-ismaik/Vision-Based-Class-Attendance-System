@@ -11,6 +11,7 @@ void main() {
       const email = 'admin@university.edu';
       const role = AdministratorRole.operator;
       final createdAt = DateTime.now();
+      final updatedAt = DateTime.now();
       
       // Act
       final administrator = Administrator(
@@ -19,8 +20,9 @@ void main() {
         fullName: fullName,
         email: email,
         role: role,
+        status: AdminStatus.active,
         createdAt: createdAt,
-        isActive: true,
+        updatedAt: updatedAt,
       );
       
       // Assert
@@ -29,8 +31,9 @@ void main() {
       expect(administrator.fullName, equals(fullName));
       expect(administrator.email, equals(email));
       expect(administrator.role, equals(role));
+      expect(administrator.status, equals(AdminStatus.active));
       expect(administrator.createdAt, equals(createdAt));
-      expect(administrator.isActive, isTrue);
+      expect(administrator.updatedAt, equals(updatedAt));
       expect(administrator.lastLoginAt, isNull);
     });
 
@@ -44,7 +47,7 @@ void main() {
         email: 'admin@university.edu',
         role: AdministratorRole.operator,
         createdAt: now,
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       final admin2 = Administrator(
@@ -54,7 +57,7 @@ void main() {
         email: 'admin@university.edu',
         role: AdministratorRole.operator,
         createdAt: now,
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       // Act & Assert
@@ -72,7 +75,7 @@ void main() {
         email: 'admin1@university.edu',
         role: AdministratorRole.operator,
         createdAt: now,
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       final admin2 = Administrator(
@@ -82,7 +85,7 @@ void main() {
         email: 'admin2@university.edu',
         role: AdministratorRole.supervisor,
         createdAt: now,
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       // Act & Assert
@@ -109,7 +112,7 @@ void main() {
         role: AdministratorRole.operator,
         createdAt: DateTime.now(),
         lastLoginAt: loginTime,
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       // Act & Assert
@@ -125,7 +128,7 @@ void main() {
         email: 'admin@university.edu',
         role: AdministratorRole.operator,
         createdAt: DateTime.now(),
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       final newLoginTime = DateTime.now();
@@ -133,7 +136,7 @@ void main() {
       // Act
       final updated = original.copyWith(
         lastLoginAt: newLoginTime,
-        isActive: false,
+        status: AdminStatus.inactive,
       );
       
       // Assert
@@ -144,11 +147,11 @@ void main() {
       expect(updated.role, equals(original.role));
       expect(updated.createdAt, equals(original.createdAt));
       expect(updated.lastLoginAt, equals(newLoginTime));
-      expect(updated.isActive, isFalse);
+      expect(updated.status, isFalse);
       
       // Original should remain unchanged
       expect(original.lastLoginAt, isNull);
-      expect(original.isActive, isTrue);
+      expect(original.status, isTrue);
     });
 
     test('should support JSON serialization', () {
@@ -160,7 +163,7 @@ void main() {
         email: 'admin@university.edu',
         role: AdministratorRole.operator,
         createdAt: DateTime.parse('2025-01-01T12:00:00Z'),
-        isActive: true,
+        status: AdminStatus.active,
       );
       
       // Act
