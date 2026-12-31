@@ -587,10 +587,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Project Repository**: [Vision-Based-Class-Attendance-System](https://github.com/abdalrahman-ismaik/Vision-Based-Class-Attendance-System)
 
 **Team Members**:
-- Abd Alrahman Ismaik - 100000000
-- Mohamed Elashmony - 100000000
-- Osama Qadan - 100000000
-- Hadher Alameemi - 100000000
+- Abd Alrahman Ismaik
+- Mohamed Elashmony
+- Osama Qadan
+- Hadher Alameemi
 
 **Course Instructor**: Dr. Naoufel Werghi
 

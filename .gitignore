@@ -95,3 +95,17 @@ yarn-error.log*
 temp/
 tmp/
 *.tmp
+
+# Personal data: never commit
+**/processed_faces/
+**/uploads/
+**/debug_faces/
+**/temp_faces/
+**/enroll_images/
+**/gallery/
+backend/storage/
+*.npy
+*.npz
+*.pkl
+**/database.json
+**/classes.json
